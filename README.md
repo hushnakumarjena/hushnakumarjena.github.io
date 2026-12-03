@@ -1,60 +1,56 @@
-# Hushna Kumar Jena — personal scientific website
+# Hushna Kumar Jena — personal academic website
 
-This is a multi-page GitHub Pages website built with plain HTML, CSS, original SVG illustrations, and a small JavaScript neuron simulation.
+Live at **https://hushnakumarjena.github.io**.
 
-## IMPORTANT: upload the contents to the repository root
+A small multi-page site built with plain HTML, CSS and a little JavaScript. There is no build step: edit a file, commit, and GitHub Pages publishes it.
 
-After extracting the ZIP, you should see `index.html`, `style.css`, `about.html`, `research.html`, and folders such as `images/`, `themes/`, `notes/`, and `lab/` immediately. Upload those files and folders to the **top level** of your GitHub repository. Do not upload the ZIP itself, and do not place everything inside an extra folder.
-
-Your repository root should look like:
+## Structure
 
 ```
-index.html
-about.html
-research.html
-maths.html
-writing.html
-resources.html
-style.css
-images/
-themes/
-notes/
-lab/
+index.html  about.html  research.html  maths.html  writing.html  resources.html
+404.html            shown by GitHub Pages for missing pages
+style.css           all styling (colours and fonts are variables at the top)
+site.js             mobile menu + loads math rendering on pages that contain math
+themes/             the four research-theme pages
+notes/              individual notes and articles
+lab/                interactive neuron model (index.html + neuron.js)
+images/             SVG illustrations and the favicon
+sitemap.xml  robots.txt
 ```
 
-## Edit descriptions
+## Editing content
 
-- Homepage introduction and theme-card descriptions: `index.html`
-- About paragraph: `about.html`
-- The four theme cards: `research.html`
-- Individual theme introductions and lists: `themes/physics.html`, `themes/statistical-physics.html`, `themes/machine-learning.html`, and `themes/neuroscience.html`
-- Maths page list: `maths.html`
-- Writing list: `writing.html`
+- **Homepage, About, Research, Maths, Writing, Resources:** edit the matching `.html` file. Change only the text between tags and leave the tags themselves intact.
+- **Theme pages:** `themes/*.html`. A list item with `class="soon"` shows a "Planned" tag and is not a link. When the note exists, replace it with a normal `<li><h3><a href="../notes/your-note.html">Title</a></h3><p>Description</p></li>`.
+- **Colours and fonts:** change the variables in the `:root` block at the top of `style.css`.
 
-Text usually appears inside tags such as `<p>...</p>`; replace only the words between the tags and leave the HTML tags intact. Commit the changes to publish them.
+## Adding a note
 
-## Use your own images
+1. Copy an existing file in `notes/` (for example `notes/dynamical-systems.html`) to a new name such as `notes/new-topic.html`.
+2. Change the `<title>`, the description, the heading, and the article text.
+3. Link to it from `maths.html`, `writing.html`, and the relevant theme page. From inside `notes/`, links to root pages use `../` (for example `../maths.html`).
+4. Add the new page to `sitemap.xml`.
 
-1. Prepare a JPG, PNG, or WebP image. Descriptive filenames with no spaces are easiest, e.g. `quantum-wave.jpg`.
-2. In GitHub, open the `images` folder, choose **Add file → Upload files**, upload the image, and commit it.
-3. Find the image you want to replace in the HTML. On the homepage, for example:
+### Writing math
 
-   `<img class="card-image" src="images/physics.svg" alt="Wave patterns representing mathematical physics">`
+Write inline math as `\( ... \)` and display math as `\[ ... \]`. `site.js` loads MathJax automatically on any page that contains math, so pages without math stay light.
 
-   Change the `src` to `images/quantum-wave.jpg` and update the `alt` description. On pages inside `themes/`, use `../images/quantum-wave.jpg` because those pages are one folder deeper.
-4. The CSS sets card images to a consistent aspect ratio. Images around 1200 × 600 pixels work well. Use images you created or are allowed to publish; check licences for images found online.
+## Images
 
-The hero background is set in `style.css` at the `.hero` rule: `url("images/hero.svg")`. Replace `hero.svg` with your own filename to change it.
+Card images are 16:8 and banners are 16:5; SVGs scale to any size. If you add a JPG, PNG or WebP, around 1200 × 600 px works well. Use images you made or are allowed to publish. On pages inside `themes/`, `notes/` or `lab/`, image paths start with `../`.
 
-## Add a new note
+The homepage hero background is set in `style.css` at the `.hero` rule (`images/hero.svg`).
 
-1. Create a new file such as `notes/new-topic.html`.
-2. Copy the structure from `notes/dynamical-systems.html` and replace the title and article text.
-3. Add a link to that page in `maths.html`, `writing.html`, and/or the relevant theme page. Links from `notes/` to a root page use `../maths.html` and links to another note use the appropriate `note-name.html` path.
-4. Commit changes.
+## Previewing locally
+
+From the repository folder:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
 
 ## GitHub Pages settings
 
-Open repository **Settings → Pages**. For a standard branch-based setup, choose **Deploy from a branch**, select your main branch (often `main`), and select `/(root)` as the folder. This should be the folder containing the root `index.html`. After committing, give Pages a minute to deploy and then hard-refresh the site.
-
-If your repository is a project site, links in this template are relative so they work under the repository subpath too.
+In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select your main branch and the `/(root)` folder.

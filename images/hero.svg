@@ -7,5 +7,5 @@
 <circle cx="850" cy="190" r="80"/><circle cx="850" cy="190" r="145"/><circle cx="850" cy="190" r="210"/>
 </g>
 <g fill="#c4e8ff"><circle cx="850" cy="190" r="4"/><circle cx="930" cy="190" r="3"/><circle cx="780" cy="95" r="3"/><circle cx="970" cy="280" r="3"/><circle cx="715" cy="340" r="3"/><circle cx="1080" cy="145" r="3"/></g>
-<g stroke="#c4e8ff" stroke-opacity=".4"><path d="M850 190L930 190L970 280L850 190L780 95L715 340L850 190"/><path d="M930 190L1080 145"/></g>
+<g fill="none" stroke="#c4e8ff" stroke-opacity=".4"><path d="M850 190L930 190L970 280L850 190L780 95L715 340L850 190"/><path d="M930 190L1080 145"/></g>
 </svg>
