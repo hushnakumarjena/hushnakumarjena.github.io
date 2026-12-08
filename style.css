@@ -378,6 +378,22 @@ a.card { border-top: 2px solid var(--theme, var(--line)); }
 .theme-text h2 a:hover { color: var(--theme); }
 .theme-text .pill { border-color: color-mix(in srgb, var(--theme) 35%, transparent); }
 
+main { position: relative; }
+.backdrop {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 620px;
+  transform: translateX(-50%);
+  background: url("images/photos/canopy-dusk-2000.jpg") center 35% / cover no-repeat;
+  opacity: .42;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+  pointer-events: none;
+}
+body:has(.backdrop) { overflow-x: hidden; isolation: isolate; }
 .about { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; align-items: start; }
 .portrait {
   position: sticky;
