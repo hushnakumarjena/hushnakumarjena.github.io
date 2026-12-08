@@ -416,6 +416,13 @@ a.card { border-top: 2px solid var(--theme, var(--line)); }
 .interest-tiles span { display: block; padding: 10px 14px 12px; font-size: .92rem; font-weight: 600; }
 .elsewhere { font-size: 1rem; }
 
+.photos { margin-top: 64px; }
+.photo-grid { list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 14px; }
+.photo-grid li { break-inside: avoid; margin: 0 0 14px; }
+.photo-grid a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.photo-grid a:hover, .photo-grid a:focus-visible { border-color: var(--line-strong); }
+.photo-grid img { width: 100%; height: auto; }
+
 /* ---------- Notes: headings, contents box, callouts, figures, tables ---------- */
 .article h2, .article h3 { scroll-margin-top: 84px; }
 .article h3 { font-size: 1.12rem; margin: 30px 0 6px; color: var(--text); }
