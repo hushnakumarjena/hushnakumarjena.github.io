@@ -393,6 +393,11 @@ main { position: relative; }
   mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
   pointer-events: none;
 }
+.backdrop-notes {
+  height: 720px;
+  background: url("images/photos/notes-dynamics-bg.jpg") right 8% top 0 / min(1100px, 92vw) auto no-repeat;
+  opacity: .5;
+}
 body:has(.backdrop) { overflow-x: hidden; isolation: isolate; }
 .about { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; align-items: start; }
 .portrait {
@@ -437,7 +442,11 @@ body:has(.backdrop) { overflow-x: hidden; isolation: isolate; }
 .photo-figure img { width: 100%; height: auto; }
 .photo-figure figcaption { margin-top: 10px; font-size: .88rem; line-height: 1.55; color: var(--faint); }
 
-.photos { margin-top: 64px; }
+.photos { margin-top: 56px; }
+.photos h2 { margin-bottom: 6px; }
+.photos-intro { margin: 0 0 20px; color: var(--muted); max-width: var(--measure); }
+.about-after { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; margin-top: 24px; }
+.about-after .interest-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .photo-grid { list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 14px; }
 .photo-grid li { break-inside: avoid; margin: 0 0 14px; }
 .photo-grid a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
@@ -612,6 +621,7 @@ body:has(.backdrop) { overflow-x: hidden; isolation: isolate; }
   .theme-row { grid-template-columns: 1fr; gap: 14px; }
   .about { grid-template-columns: 1fr; gap: 24px; }
   .portrait { position: static; max-width: 220px; }
+  .about-after { grid-template-columns: 1fr; gap: 0; }
   .hero.live::before { background: linear-gradient(180deg, rgba(7, 14, 25, .9) 0%, rgba(7, 14, 25, .78) 60%, rgba(7, 14, 25, .35) 100%); }
   .hero-caption { left: 18px; text-align: left; }
 }
@@ -622,6 +632,7 @@ body:has(.backdrop) { overflow-x: hidden; isolation: isolate; }
   .grid { grid-template-columns: 1fr; }
   .hero { min-height: 440px; padding: 26px 22px 64px; }
   .interest-tiles { grid-template-columns: 1fr; }
+  .about-after .interest-tiles { grid-template-columns: 1fr; }
   .photo-row { gap: 8px; }
   .section { margin-top: 42px; }
   .section-head { display: block; }
