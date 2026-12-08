@@ -399,6 +399,7 @@ main { position: relative; }
   opacity: .5;
 }
 body:has(.backdrop) { overflow-x: hidden; isolation: isolate; }
+.about.about-solo { display: block; max-width: 780px; }
 .about { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 48px; align-items: start; }
 .portrait {
   position: sticky;
