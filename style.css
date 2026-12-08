@@ -422,6 +422,13 @@ a.card { border-top: 2px solid var(--theme, var(--line)); }
 .photo-grid a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
 .photo-grid a:hover, .photo-grid a:focus-visible { border-color: var(--line-strong); }
 .photo-grid img { width: 100%; height: auto; }
+.photo-set { margin: 0 0 22px; }
+.photo-row { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; }
+.photo-row li { min-width: 0; }
+.photo-row a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.photo-row a:hover, .photo-row a:focus-visible { border-color: var(--line-strong); }
+.photo-row img { width: 100%; height: auto; }
+.photo-set figcaption { margin-top: 8px; font-size: .88rem; color: var(--faint); }
 
 /* ---------- Notes: headings, contents box, callouts, figures, tables ---------- */
 .article h2, .article h3 { scroll-margin-top: 84px; }
@@ -592,6 +599,7 @@ a.card { border-top: 2px solid var(--theme, var(--line)); }
   .grid { grid-template-columns: 1fr; }
   .hero { min-height: 440px; padding: 26px 22px 64px; }
   .interest-tiles { grid-template-columns: 1fr; }
+  .photo-row { gap: 8px; }
   .section { margin-top: 42px; }
   .section-head { display: block; }
   .section-head p { margin-top: 8px; }
