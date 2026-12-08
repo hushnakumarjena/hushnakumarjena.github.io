@@ -18,7 +18,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <script src="../site.js" defer></script>
 </head>
-<body>
+<body class="theme" style="--theme: #7fd1b9">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="nav-wrap">
@@ -40,7 +40,10 @@
   <h1>Neurophysiology &amp; Computation</h1>
   <p class="lead">Neuron models, membrane dynamics, neural circuits, and biological computation.</p>
 </section>
-<img class="banner" src="../images/neuron.svg" alt="" width="800" height="250">
+<figure class="banner-figure">
+  <img class="banner" src="../images/neuron.svg" alt="A voltage trace with regular spikes, and a raster of spike times above it" width="1600" height="500">
+  <figcaption>A simulated Hodgkin&ndash;Huxley neuron. Bottom: membrane voltage as the injected current steps up (grey line), with the firing rate rising each time. Top: spike times of nine model neurons, each with a different steady drive.</figcaption>
+</figure>
 <section>
   <h2>Topics of interest</h2>
   <div class="pill-row"><span class="pill">Neuron models</span><span class="pill">Membrane dynamics</span><span class="pill">Neural circuits</span><span class="pill">Synchronization</span><span class="pill">Biological computation</span></div>
