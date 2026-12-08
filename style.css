@@ -443,6 +443,10 @@ body:has(.backdrop) { overflow-x: hidden; isolation: isolate; }
 .photo-figure img { width: 100%; height: auto; }
 .photo-figure figcaption { margin-top: 10px; font-size: .88rem; line-height: 1.55; color: var(--faint); }
 
+.story-media { margin: 6px 0 22px; max-width: 340px; }
+.story-video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--line); background: #e9e6df; }
+.story-media img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.story-media figcaption { margin-top: 8px; font-size: .86rem; color: var(--faint); }
 .photos { margin-top: 56px; }
 .photos h2 { margin-bottom: 6px; }
 .photos-intro { margin: 0 0 20px; color: var(--muted); max-width: var(--measure); }

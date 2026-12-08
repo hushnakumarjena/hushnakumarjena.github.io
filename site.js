@@ -166,6 +166,14 @@
     }
   }
 
+  /* ---- 2c. Short looping clips: play silently, unless motion is reduced -- */
+  var reduceClips = window.matchMedia('(prefers-reduced-motion: reduce)');
+  [].forEach.call(document.querySelectorAll('.story-video'), function (v) {
+    if (reduceClips.matches) { v.controls = true; return; }
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { v.controls = true; });
+  });
+
   /* ---- 3. Math rendering (MathJax, loaded on demand) ------------------ */
   // Write inline math as \( ... \) and display math as \[ ... \].
   var main = document.querySelector('main');
