@@ -305,6 +305,8 @@ a.pill:hover { border-color: var(--line-strong); color: var(--accent); }
 .article ul { padding-left: 1.3em; margin: 0 0 15px; }
 .article li { margin: .35em 0; }
 .article .note { font-family: var(--sans); font-size: .95rem; }
+.about-body { max-width: var(--measure); }
+.about-body p { font-size: 1.05rem; line-height: 1.8; color: var(--text-soft); margin: 0 0 15px; }
 .article-nav {
   margin-top: 44px;
   padding-top: 18px;
