@@ -137,6 +137,35 @@
     if (reduce.addEventListener) reduce.addEventListener('change', function () { stop(); start(); });
   }
 
+  /* ---- 2b. About: show a few photographs, expand on request ----------- */
+  var grid = document.getElementById('photo-grid');
+  var toggle = document.querySelector('.photos-toggle');
+  if (grid && toggle) {
+    var SHOW = 6;
+    var total = grid.children.length;
+    if (total > SHOW) {
+      var label = toggle.querySelector('.photos-toggle-label');
+      var set = function (open) {
+        grid.classList.toggle('is-collapsed', !open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        label.textContent = open ? 'See less' : 'See more (' + (total - SHOW) + ')';
+      };
+      set(false);
+      toggle.hidden = false;
+      toggle.addEventListener('click', function () {
+        var open = toggle.getAttribute('aria-expanded') !== 'true';
+        set(open);
+        if (open) {
+          var next = grid.children[SHOW].querySelector('a');
+          if (next) next.focus({ preventScroll: true });
+        } else {
+          var head = document.getElementById('photos-h');
+          if (head && head.getBoundingClientRect().top < 0) head.scrollIntoView({ block: 'start' });
+        }
+      });
+    }
+  }
+
   /* ---- 3. Math rendering (MathJax, loaded on demand) ------------------ */
   // Write inline math as \( ... \) and display math as \[ ... \].
   var main = document.querySelector('main');
