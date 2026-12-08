@@ -9,7 +9,6 @@ A small static site: plain HTML, CSS and a little JavaScript. There is no build 
 ```
 index.html  about.html  research.html
 themes/        the four research-interest pages
-notes/         longer notes (linked from themes/physics.html)
 404.html       shown by GitHub Pages for missing pages
 style.css      all styling (colours and fonts are variables at the top)
 site.js        mobile menu; loads math rendering on any page that contains math
