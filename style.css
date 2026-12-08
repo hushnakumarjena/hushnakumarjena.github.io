@@ -446,6 +446,11 @@ body:has(.backdrop) { overflow-x: hidden; isolation: isolate; }
 .story-media { margin: 6px 0 22px; max-width: 340px; }
 .story-video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--line); background: #e9e6df; }
 .story-media img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.story-pair { max-width: none; }
+.story-pair .pair { display: flex; gap: 12px; align-items: stretch; }
+.story-pair .pair-wide { flex: 1.51 1 0; min-width: 0; object-fit: cover; }
+.story-pair .story-video { flex: 1 1 0; min-width: 0; width: auto; }
+@media (max-width: 600px) { .story-pair .pair { flex-direction: column; } .story-pair .story-video { width: 100%; max-width: 340px; } }
 .story-media figcaption { margin-top: 8px; font-size: .86rem; color: var(--faint); }
 .photos { margin-top: 56px; }
 .photos h2 { margin-bottom: 6px; }
